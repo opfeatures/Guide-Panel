@@ -650,28 +650,162 @@ body.admin .treeadmin{display:flex}
 .vpstat.multi .good{color:var(--green);font-weight:800}
 .vpstat.multi .zero{color:var(--dim)}
 
+/* ---- CSS: перемикач режимів валідатора ---- */
+.vmode{display:inline-flex;gap:4px;background:#eef0f4;border-radius:12px;padding:4px;margin-bottom:16px;flex-wrap:wrap}
+.vm{cursor:pointer;user-select:none;font-size:13.5px;font-weight:700;color:#5b6070;padding:8px 16px;border-radius:9px;transition:.12s;display:inline-flex;align-items:center;gap:7px}
+.vm:hover{color:var(--ink)}
+.vm.on{background:var(--card);color:var(--purple);box-shadow:0 1px 6px rgba(32,36,46,.10)}
+.vm .c{font-size:11px;font-weight:800;background:var(--purple-soft);color:var(--purple);border-radius:6px;padding:1px 7px}
+.vm .c:empty{display:none}
+.vrow.prod[data-vpid]{cursor:pointer;border-radius:6px}
+.vrow.prod[data-vpid]:hover{background:#f8f6ff}
+
+/* ---- CSS: перегляд товарів ---- */
+.pvsearch{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin-bottom:16px;box-shadow:0 2px 10px rgba(32,36,46,.04)}
+.pvsearch textarea{width:100%;min-height:48px;max-height:200px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.5;padding:10px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fafbfc;color:var(--ink);outline:none;transition:.13s}
+.pvsearch textarea:focus{border-color:var(--purple);background:#fff;box-shadow:0 0 0 3px rgba(108,78,230,.1)}
+.pvsearch textarea::placeholder{color:#b3b8c5;font-family:Inter,sans-serif}
+.pvctl{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+.pvctl .sp{flex:1}
+.pvfields{display:flex;gap:5px;flex-wrap:wrap}
+.pvgo{background:var(--purple);color:#fff;border:0;border-radius:10px;padding:8px 20px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:.13s}
+.pvgo:hover{background:#5a3fd0}
+.pvfeed{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:12px;color:var(--muted);margin-top:9px}
+.pvstat{font-weight:700;color:var(--purple)}
+.pvstat:empty{display:none}
+.pvqn{font-weight:700;color:#4a4f5c}
+.pvqn:empty{display:none}
+.pvtip{margin-left:auto;color:var(--dim)}
+.pvlayout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1150px){.pvlayout{grid-template-columns:minmax(0,1fr)}}
+.pvlist{position:sticky;top:16px;max-height:calc(100vh - 40px);overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
+@media(max-width:1150px){.pvlist{position:static;max-height:330px}}
+.pvlist:empty{display:none}
+.pvit{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 9px;cursor:pointer;transition:.12s}
+.pvit:hover{border-color:#c1b6ef}
+.pvit.on{border-color:var(--purple);box-shadow:0 0 0 3px rgba(108,78,230,.12)}
+.pvit img,.pvit .noimg{width:50px;height:50px;border-radius:8px;object-fit:contain;background:#fff;border:1px solid var(--line);flex-shrink:0}
+.pvit .noimg{display:grid;place-items:center;font-size:9.5px;color:var(--dim);text-align:center;line-height:1.2}
+.pvt{display:flex;flex-direction:column;min-width:0;gap:1px}
+.pvtt{font-size:12.5px;font-weight:600;line-height:1.3;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pvtm{font-family:ui-monospace,SFMono-Regular,monospace;font-size:10.5px;color:var(--teal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pvth{font-size:10.5px;color:var(--dim);font-weight:600}
+.pvmiss{background:var(--amber-soft);border:1px solid #f3dfb4;border-radius:12px;padding:9px 11px;font-size:12px;color:#7a5b02;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.pvmiss b{width:100%;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.pvmiss code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:11px;background:#fff;border-radius:5px;padding:1px 6px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px 22px;min-width:0}
+.pvcard:empty{display:none}
+.pvload{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#4a4f5c;padding:6px 0}
+.pvload.bad{color:#c1272d}
+.pvcrumb{font-size:12px;color:var(--muted);margin-bottom:6px;line-height:1.5}
+.pvcrumb b{color:#4a4f5c;font-weight:600}
+.pvcrumb code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:10.5px;background:#f2f3f7;border-radius:5px;padding:1px 5px;color:var(--teal)}
+.pvtitle{font-size:21px;font-weight:800;letter-spacing:-.015em;line-height:1.28;word-break:break-word}
+.pvmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.pvb{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;background:#eef0f4;color:#5b6070;white-space:nowrap}
+.pvb.ok{background:var(--green-soft);color:var(--green)}
+.pvb.warn{background:var(--amber-soft);color:#a86b02}
+.pvb.bad{background:var(--red-soft);color:var(--red)}
+.pvb.pur{background:var(--purple-soft);color:#5a3fd0}
+.pvids{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.pvid{cursor:pointer;display:inline-flex;align-items:baseline;gap:6px;background:#f7f5ff;border:1px solid #e9e4fb;border-radius:8px;padding:4px 9px;font-size:12px;transition:.12s;max-width:100%}
+.pvid:hover{border-color:#c1b6ef}
+.pvid i{font-style:normal;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--dim);flex-shrink:0}
+.pvid code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:12px;color:#5a3fd0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvid.miss{cursor:default;background:var(--red-soft);border-color:#f5cdce}
+.pvid.miss code{color:var(--red)}
+.pvid.done{background:var(--green-soft);border-color:#c3e7d0}
+.pvid.done code{color:var(--green)}
+.pvtop{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:22px;margin-top:18px}
+@media(max-width:900px){.pvtop{grid-template-columns:minmax(0,1fr)}.pvgal{max-width:432px}}
+.pvmain{position:relative;aspect-ratio:1/1;max-height:432px;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;display:grid;place-items:center}
+.pvmain img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pvnoph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:34px;color:var(--dim);background:#fafbfc}
+.pvnoph span{font-size:13px;font-weight:600}
+.pvnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);border:1px solid var(--line);display:grid;place-items:center;font-size:24px;line-height:1;cursor:pointer;color:#4a4f5c;box-shadow:0 2px 10px rgba(32,36,46,.12);user-select:none;transition:.12s}
+.pvnav:hover{color:var(--purple);border-color:#c1b6ef}
+.pvnav.prev{left:10px}.pvnav.next{right:10px}
+.pvcnt,.pvdim,.pvopen{position:absolute;font-size:11px;font-weight:700;border-radius:7px;padding:3px 8px;background:rgba(32,36,46,.72);color:#fff;line-height:1.4}
+.pvcnt{left:10px;top:10px}
+.pvdim{right:10px;top:10px}
+.pvdim:empty{display:none}
+.pvdim.small{background:var(--red)}
+.pvdim.ok{background:#16a34a}
+.pvopen{right:10px;bottom:10px;text-decoration:none}
+.pvopen:hover{background:var(--purple)}
+.pvthumbs{display:flex;gap:7px;overflow-x:auto;padding:9px 1px 4px}
+.pvthumbs img{width:56px;height:56px;flex-shrink:0;object-fit:contain;background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer;transition:.12s}
+.pvthumbs img:hover{border-color:#c1b6ef}
+.pvthumbs img.small{border-color:#f5b5b7}
+.pvthumbs img.dead{opacity:.3;background:var(--red-soft)}
+.pvthumbs img.on{border-color:var(--purple)}
+.pvprice{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pvprice b{font-size:29px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pvprice .cur{font-size:14px;font-weight:700;color:var(--muted)}
+.pvprice s{color:var(--dim);font-size:15px}
+.pvnop{font-size:14px;font-weight:700;color:var(--dim)}
+.pvav{font-size:11.5px;font-weight:800;border-radius:7px;padding:3px 9px;background:#eef0f4;color:#5b6070;align-self:center}
+.pvav.y{background:var(--green-soft);color:var(--green)}
+.pvav.n{background:var(--red-soft);color:var(--red)}
+.pvfacts{margin-top:12px}
+.pvfacts .kv .k{min-width:96px}
+.pvfacts a{color:var(--purple);font-weight:700;text-decoration:none}
+.pvdash{color:var(--dim)}
+.pviss{margin-top:16px}
+.pvih{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:7px}
+.pvih .n{background:#eef0f4;border-radius:5px;padding:1px 6px;font-size:11px;color:#5b6070}
+.pvi{font-size:12.5px;padding:7px 10px;border-radius:9px;margin-bottom:4px;line-height:1.4;border-left:3px solid transparent}
+.pvi.error{background:var(--red-soft);border-left-color:var(--red)}
+.pvi.warn{background:var(--amber-soft);border-left-color:var(--amber)}
+.pvi b{font-weight:700;color:var(--ink)}
+.pvi .dt{display:block;color:var(--muted);font-size:11.5px;word-break:break-word;margin-top:1px}
+.pvi.none{background:var(--green-soft);color:#146c43;font-weight:700;border-left-color:var(--green)}
+.pvsec{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+.pvsh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pvsh .t{font-size:15px;font-weight:800}
+.pvsh .n{font-size:11px;font-weight:800;background:#eef0f4;color:#5b6070;border-radius:6px;padding:1px 7px}
+.pvsh .sp{flex:1}
+.pvsh input{font:inherit;font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;outline:none;min-width:190px;background:#fafbfc}
+.pvsh input:focus{border-color:var(--purple);background:#fff}
+.pvtbl{width:100%;border-collapse:collapse;font-size:13px}
+.pvtbl td{padding:6px 10px;border-bottom:1px solid #f2f3f7;vertical-align:top;word-break:break-word}
+.pvtbl td:first-child{color:var(--muted);width:38%;font-weight:500}
+.pvtbl td code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:11.5px;color:var(--teal)}
+.pvtbl tr:hover td{background:#fafbfc}
+.pvtbl .u{color:var(--dim);margin-left:5px;font-size:11.5px}
+.pvtbl tr.bad td:first-child{color:var(--red);font-weight:700}
+.pvnone{font-size:13px;color:var(--dim);padding:4px 0}
+.pvseg{display:inline-flex;background:#eef0f4;border-radius:9px;padding:3px;gap:2px}
+.pvseg span{cursor:pointer;user-select:none;font-size:12px;font-weight:700;color:#5b6070;padding:4px 11px;border-radius:7px}
+.pvseg span.on{background:#fff;color:var(--purple);box-shadow:0 1px 4px rgba(32,36,46,.08)}
+.pvdesc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.pvdf{width:100%;border:0;display:block;min-height:40px}
+.pvpre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.55;background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:12px;max-height:480px;overflow:auto;white-space:pre-wrap;word-break:break-word;color:#3c414e;margin:0}
+details.pvsec>summary{cursor:pointer;font-size:15px;font-weight:800;user-select:none;margin-bottom:10px}
+details.pvsec>summary:hover{color:var(--purple)}
+
 </style></head><body>
 <div class="ghpill" id="ghpill" title="Стан синхронізації з GitHub"><span class="d"></span><span class="tx" id="ghtx">перевіряю…</span></div>
 <div class="adminbtn" id="adminbtn"><span class="dot"></span><span class="lab">Адмін<span class="sub" id="astate">перегляд</span></span></div>
 <div class="shell">
 <aside class="sidenav">
  <div class="navcap">Навігація</div>
- <div class="tab on" data-tab="tree"><span class="tic">🗂</span><span><span class="tt">Дерево категорій</span><span class="ts" id="treets">2040 категорій · 6 рівнів</span></span></div>
+ <div class="tab on" data-tab="val"><span class="tic">🔍</span><span><span class="tt">Валідатор фіда</span><span class="ts">перевірка й перегляд товарів</span></span></div>
+ <div class="tab" data-tab="tree"><span class="tic">🗂</span><span><span class="tt">Дерево категорій</span><span class="ts" id="treets">2040 категорій · 6 рівнів</span></span></div>
  <div class="tab" data-tab="req"><span class="tic">📋</span><span><span class="tt">Вимоги</span><span class="ts">стандарти контенту</span></span></div>
  <div class="navsec" id="navsec"><div class="navlist" id="reqnav"></div></div>
- <div class="tab" data-tab="val"><span class="tic">🔍</span><span><span class="tt">Валідатор фіда</span><span class="ts">перевірка XML</span></span></div>
 </aside>
 
 <div class="content">
 <header><div class="wrap">
  <div class="logo">🗂</div>
  <div>
-  <h1 id="pgtitle">Дерево категорій маркетплейсу</h1>
-  <p id="pgsub">Повна іерархія категорій Akeneo з привʼязаними family та їхніми атрибутами. Клік на категорію — деталі праворуч; клік на вузол з дітьми — розгортання.</p>
+  <h1 id="pgtitle">Валідатор товарного фіда</h1>
+  <p id="pgsub">Завантаж XML-фід — перевіримо обовʼязкові поля, назви, описи й фото, або знайди потрібні товари та переглянь їхнє наповнення.</p>
   <div class="meta" id="hmeta"><span>2040 категорій</span><span>6 рівнів</span><span>1655 leaf</span><span>1382 з family</span><span>7056 унікальних атрибутів</span><span>Знімок 26.08.2026</span></div>
  </div></div></header>
 
-<nav class="bar" id="filterbar"><div class="wrap">
+<nav class="bar hide" id="filterbar"><div class="wrap">
  <div class="chgroup"><span class="cap">Напрям</span><span id="l1chips"><span class="chip on" data-fk="l1" data-fv="ALL">Усі напрями <span class="cnt">20</span></span><span class="chip" data-fk="l1" data-fv="computers_components">Комп&#x27;ютери та комплектуючі <span class="cnt">87</span></span><span class="chip" data-fk="l1" data-fv="household_appliances">Побутова техніка <span class="cnt">134</span></span><span class="chip" data-fk="l1" data-fv="electronics">Електроніка <span class="cnt">153</span></span><span class="chip" data-fk="l1" data-fv="zoo_products">Зоотовари <span class="cnt">129</span></span><span class="chip" data-fk="l1" data-fv="childrens_products">Дитячі товари <span class="cnt">179</span></span><span class="chip" data-fk="l1" data-fv="home">Все для дому <span class="cnt">161</span></span><span class="chip" data-fk="l1" data-fv="fashion">Одяг та взуття <span class="cnt">0</span></span><span class="chip" data-fk="l1" data-fv="sports">Спорт <span class="cnt">144</span></span><span class="chip" data-fk="l1" data-fv="tourism_and_active_recreation">Туризм та активний відпочинок <span class="cnt">138</span></span><span class="chip" data-fk="l1" data-fv="tools_and_equipment">Інструменти та обладнання <span class="cnt">249</span></span><span class="chip" data-fk="l1" data-fv="autogoods">Автотовари <span class="cnt">46</span></span><span class="chip" data-fk="l1" data-fv="books_and_hobbies">Книги та хобі <span class="cnt">33</span></span><span class="chip" data-fk="l1" data-fv="jewelry_and_watches">Прикраси та годинники <span class="cnt">61</span></span><span class="chip" data-fk="l1" data-fv="furniture">Меблі <span class="cnt">62</span></span><span class="chip" data-fk="l1" data-fv="food_and_beverages">Їжа та напої <span class="cnt">0</span></span><span class="chip" data-fk="l1" data-fv="VSE_DLYA_SADU">Все для саду <span class="cnt">91</span></span><span class="chip" data-fk="l1" data-fv="beauty_and_care">Краса та догляд <span class="cnt">149</span></span><span class="chip" data-fk="l1" data-fv="bar_and_drinks">Бар та напої <span class="cnt">0</span></span><span class="chip" data-fk="l1" data-fv="construction_and_repair">Будівництво та ремонт <span class="cnt">107</span></span><span class="chip" data-fk="l1" data-fv="music_instruments">Музичні інструменти <span class="cnt">97</span></span></span></div>
  <div class="searchrow">
    <span class="searchbox"><span class="ic">🔍</span><input id="q" type="text" placeholder="назва, code, family або атрибут…" autocomplete="off"><span class="clr" id="clr">✕</span></span>
@@ -689,7 +823,7 @@ body.admin .treeadmin{display:flex}
 </div></nav>
 
 <main class="wrap">
- <section class="view on" id="view-tree">
+ <section class="view" id="view-tree">
  <div class="offbar" id="offbar"><span class="ic2">⚠</span><span id="offtx"></span><span class="rt" id="offrt">Спробувати ще</span></div>
  <div class="treeadmin">
   <span class="at">дані дерева</span>
@@ -760,7 +894,7 @@ body.admin .treeadmin{display:flex}
   </div>
  </section>
 
- <section class="view" id="view-val">
+ <section class="view on" id="view-val">
   <div class="vsrc">
    <div class="vsh"><span class="t">Перегляд або завантаження фіда</span><span class="h">XML або PHP, що віддає XML</span></div>
    <div class="vurl">
@@ -779,11 +913,13 @@ body.admin .treeadmin{display:flex}
     <span class="vhint">Щоб перевірити <b>інший фід</b> — просто додай новий файл, аналіз перезапуститься</span>
    </label>
   </div>
+  <div class="vmode" id="v-mode"><span class="vm on" data-vmode="val">Валідація</span><span class="vm" data-vmode="view">Перегляд товарів<span class="c" id="v-mc"></span></span></div>
   <div class="vprog" id="v-progress">
    <div class="vprow"><span class="vspin"></span><span id="v-ptext">Аналізую…</span></div>
    <div class="vstages" id="v-stages"></div>
    <div class="vtrack"><div class="vfill" id="v-bar"></div></div>
   </div>
+  <div id="v-pane-val">
   <div class="vhl" id="v-hotline">
    <span class="hlic">🟠</span>
    <span class="hltx"><b>Це фід для Hotline</b><span id="v-hlinfo"></span></span>
@@ -821,6 +957,23 @@ body.admin .treeadmin{display:flex}
     <div class="vgalgrid" id="v-galgrid"></div>
    </div>
    <div id="v-sections"></div>
+  </div>
+  </div>
+  <div id="v-pane-view" style="display:none">
+   <div class="vempty" id="pv-empty"><h3>Перегляд товарів</h3><p id="pv-et">Спершу додай фід вище — посиланням або файлом.</p></div>
+   <div id="pv-box" style="display:none">
+    <div class="pvsearch">
+     <textarea id="pv-q" rows="2" spellcheck="false" autocomplete="off" placeholder="id партнера, code, вендор-код, штрихкод або назва. Можна вставити цілий стовпчик з Excel чи Google Sheets — пошук запуститься сам"></textarea>
+     <div class="pvctl">
+      <span class="sp"></span>
+      <span class="sf" id="pv-rand">Випадковий товар</span>
+      <span class="sf" id="pv-csv">⇣ Знайдене CSV</span>
+      <button class="pvgo" id="pv-go">Знайти</button>
+     </div>
+     <div class="pvfeed"><span id="pv-feed"></span><span class="pvqn" id="pv-qn"></span><span class="pvstat" id="pv-stat"></span><span class="pvtip">Enter — знайти · Shift+Enter — новий рядок · ← → гортають фото</span></div>
+    </div>
+    <div class="pvlayout"><div class="pvlist" id="pv-list"></div><div class="pvcard" id="pv-card"></div></div>
+   </div>
   </div>
  </section>
 </main>
@@ -1075,7 +1228,7 @@ let t;document.getElementById('q').addEventListener('input',e=>{
  t=setTimeout(()=>{F.q=v.trim();render();},180);});
 // --- tabs ---
 const TABMETA={tree:['Дерево категорій маркетплейсу','Повна іерархія категорій Akeneo з привʼязаними family та їхніми атрибутами. Клік на категорію — деталі праворуч; клік на вузол з дітьми — розгортання.'],
- val:['Валідатор товарного фіда','Завантаж XML-фід — перевіримо обовʼязкові поля, назви, описи, фото та категорії проти дерева Akeneo.'],
+ val:['Валідатор товарного фіда','Завантаж XML-фід — перевіримо обовʼязкові поля, назви, описи й фото, або знайди потрібні товари та переглянь їхнє наповнення.'],
  req:['Вимоги до якості контенту','Стандарти Мономаркет 2.0: Фото · Назва · Опис · Атрибути · Незмінні правила. Редагується у режимі «Адмін».']};
 function setTab(t){
  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));
@@ -1492,7 +1645,8 @@ const V = {
  MAX_ITEMS: 20000,       // скільки прикладів тримаємо в памʼяті на одну перевірку (для CSV)
  MAX_SHOWN: 120,         // скільки показуємо на екрані
  MAX_PICS: 40000,        // ліміт на список фото для глибокої перевірки
- CHUNK_OFFERS: 500       // після скількох товарів віддаємо керування браузеру
+ CHUNK_OFFERS: 500,      // після скількох товарів віддаємо керування браузеру
+ RAW_BUDGET: 160*1048576 // скільки байтів сирого XML товарів тримаємо для перегляду
 };
 
 /* синоніми полів: наша структура + YML/Prom/Google діалекти */
@@ -1627,6 +1781,7 @@ function newCtx(){
    seen:{id:new Map(),code:new Map(),vendor:new Map(),barcode:new Map(),title:new Map()},
    dupRow:{id:new Map(),code:new Map(),vendor:new Map(),barcode:new Map(),title:new Map()},
    cats:new Map(), catDict:new Map(), ids:[], pics:[], parser:new DOMParser(),
+   raw:[], rawLeft:V.RAW_BUDGET, rawMiss:0,
    badE:{photo:0,title:0,desc:0,req:0},
    badW:{photo:0,title:0,desc:0,req:0},
    badA:{photo:0,title:0,desc:0,req:0}};
@@ -1661,7 +1816,7 @@ function dup(ctx,kind,val,pid,box){
 }
 
 /* ================= один товар ================= */
-function processOffer(xml,ctx){
+function processOffer(xml,ctx,ri){
  const I=ctx.I;
  ctx.total++;
  let doc;
@@ -1734,7 +1889,9 @@ function processOffer(xml,ctx){
  if(!vend){I.noVendor.add(ref,'');hitE('req');}
  if(!bar){I.noBarcode.add(ref,'');hitE('req');}
  if(vend&&(vend===idVal||vend===code)){I.vendorSame.add(ref,vend+(vend===idVal?' = id':'')+(vend===code?' = code':''));hitW('req');}
- if(ctx.ids.length<V.MAX_ITEMS*10)ctx.ids.push({pid:pid,code:code,title:title,vendor:vend,barcode:bar});
+ const rec={pid:pid,code:code,title:title,vendor:vend,barcode:bar,n:ctx.total,ri:ri==null?-1:ri,
+   pic:'',np:0,price:ftext(o,['price'])};
+ if(ctx.ids.length<V.MAX_ITEMS*10)ctx.ids.push(rec);
 
  /* фото */
  const picEls=o.getElementsByTagName('picture');
@@ -1749,6 +1906,7 @@ function processOffer(xml,ctx){
    const alt=ftext(o,['image_link','image']);
    if(alt&&/^https?:/i.test(alt)){urls.push(alt);if(!vImgOk(alt,false)){I.badPicUrl.add(ref,alt.slice(0,110));hitE('photo');}}
  }
+ rec.pic=urls[0]||'';rec.np=urls.length;
  if(urls.length===0){I.noPhoto.add(ref,'');hitE('photo');}
  else if(urls.length>V.PHOTO_MAX){I.photoMany.add(ref,urls.length+' фото');hitW('photo');}
  else if(urls.length===1){I.photoFew.add(ref,'1 фото');hitW('photo');}
@@ -1808,7 +1966,8 @@ function finalize(ctx){
    errPct:ctx.total?ctx.badE[k]/ctx.total:0,warnPct:ctx.total?ctx.badW[k]/ctx.total:0});
  const scores={photo:st('photo'),title:st('title'),desc:st('desc'),req:st('req')};
  return {total:ctx.total,issues:ctx.issues.filter(i=>i.count>0),cats:cats,ids:ctx.ids,pics:ctx.pics,
-   picCount:pn,picsTrunc:ctx.picsTrunc||0,catDict:ctx.catDict.size,scores:scores};
+   picCount:pn,picsTrunc:ctx.picsTrunc||0,catDict:ctx.catDict.size,scores:scores,
+   raw:ctx.raw,rawMiss:ctx.rawMiss,catMap:ctx.catDict};
 }
 
 /* ================= потокове читання ================= */
@@ -1859,7 +2018,12 @@ async function validateFile(file){
        const s=pos+m.index;
        const e=buf.indexOf('</offer>',s);
        if(e<0){pos=s;break;}
-       processOffer(buf.slice(s,e+8),ctx);
+       const oxml=buf.slice(s,e+8);
+       let ri=-1;
+       if(ctx.rawLeft>0){const u8=XTE.encode(oxml);
+         if(u8.length<=ctx.rawLeft){ri=ctx.raw.length;ctx.raw.push(u8);ctx.rawLeft-=u8.length;}else ctx.rawLeft=0;}
+       if(ri<0)ctx.rawMiss++;
+       processOffer(oxml,ctx,ri);
        pos=e+8;
        if(ctx.total%V.CHUNK_OFFERS===0){
          vProgress(bytes/totalBytes,ctx.total,Date.now()-t0);
@@ -1934,7 +2098,7 @@ function vProgress(frac,offers,ms){
 
 /* ================= рендер ================= */
 function vRender(r){
- VRES=r;
+ VRES=r;r._iss=null;
  document.getElementById('v-empty').style.display='none';
  document.getElementById('v-report').style.display='block';
  const errs=r.issues.filter(i=>i.sev==='error'), warns=r.issues.filter(i=>i.sev==='warn');
@@ -2099,7 +2263,7 @@ function vCsvRows(iss,x){
 }
 function vRow(x){
  const r=vRef(x);
- return '<div class="vrow prod">'
+ return '<div class="vrow prod" data-vpid="'+vesc(r.id)+'" title="відкрити в перегляді товарів">'
   +'<code title="id">'+vesc(r.id)+'</code>'
   +(r.code?'<code class="c2" title="code">'+vesc(r.code)+'</code>':'<span class="c2 dim">—</span>')
   +'<span class="vtl" title="'+vesc(r.title)+'">'+vesc(r.title||'')+'</span>'
@@ -2368,6 +2532,7 @@ async function vHandleFile(file){
  if(!file||VBUSY)return;
  VBUSY=true; VABORT=false;
  VNOSIZE=!file.size;
+ VSRC=file;VRES=null;pvReset();pvState();
  document.getElementById('v-fname').textContent=file.name+' · '
    +(file.size?(file.size/1048576).toFixed(1)+' МБ':'розмір невідомий')
    +(file.how?' · '+file.how:'');
@@ -2382,7 +2547,7 @@ async function vHandleFile(file){
  vStage(1,'Читаю файл');
  try{
    const hl=hotlineInfo(file.head!==undefined?file.head:await sniffHead(file));
-   if(hl){vShowHotline(file,hl);VBUSY=false;return;}
+   if(hl){vShowHotline(file,hl);VBUSY=false;pvOnFeed();return;}
    const r=await validateFile(file);
    vStage(4,'Готово',fnum(r.total)+' товарів за '+(r.ms/1000).toFixed(1)+' с');
    vRender(r);
@@ -2392,6 +2557,7 @@ async function vHandleFile(file){
    console.error(err);
  }
  VBUSY=false;
+ pvOnFeed();
 }
 document.getElementById('v-file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';vHandleFile(f);});
 const vdrop=document.getElementById('v-drop');
@@ -3319,6 +3485,397 @@ async function vSaveUrl(){
 document.getElementById('v-urlgo').addEventListener('click',vFromUrl);
 document.getElementById('v-urlsave').addEventListener('click',vSaveUrl);
 document.getElementById('v-url').addEventListener('keydown',e=>{if(e.key==='Enter')vFromUrl();});
+
+/* ==================================================================
+   ПЕРЕГЛЯД ТОВАРІВ ФІДА
+   Під час валідації сирий XML кожного товару зберігається як UTF-8
+   (до V.RAW_BUDGET). Що не влізло — дочитуємо з того ж джерела при відкритті.
+   ================================================================== */
+let VSRC=null, VMODE='val';
+const PV={field:'all',res:[],miss:[],cur:-1,urls:[],gi:0};
+const PVLBL={pid:'ID',code:'code',vendor:'вендор-код',barcode:'штрихкод'};
+const PVDEC=new TextDecoder('utf-8');
+const pvLc=s=>(s==null?'':''+s).trim().toLowerCase();
+const pvHttp=u=>/^https?:\/\//i.test(u||'');
+function pvPl(n,a,b,c){const m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<10||h>=20)?b:c);}
+
+function vSetMode(m){
+ VMODE=m;
+ document.querySelectorAll('#v-mode [data-vmode]').forEach(x=>x.classList.toggle('on',x.dataset.vmode===m));
+ $id('v-pane-val').style.display=m==='val'?'':'none';
+ $id('v-pane-view').style.display=m==='view'?'':'none';
+ if(m==='view'){pvState();setTimeout(()=>{const q=$id('pv-q');if(q&&q.offsetParent&&!PV.res.length)q.focus();},30);}
+}
+function pvReset(){
+ PV.res=[];PV.miss=[];PV.cur=-1;PV.urls=[];PV.gi=0;
+ $id('pv-list').innerHTML='';$id('pv-card').innerHTML='';$id('pv-stat').textContent='';
+}
+function pvState(){
+ const ok=!!(VRES&&VRES.ids&&VRES.ids.length);
+ $id('pv-empty').style.display=ok?'none':'';
+ $id('pv-box').style.display=ok?'':'none';
+ $id('v-mc').textContent=ok?fnum(VRES.ids.length):'';
+ if(!ok){
+  const hl=$id('v-hotline').classList.contains('on');
+  $id('pv-et').textContent=VBUSY?'Фід ще читається — пошук стане доступним, щойно розбір завершиться.'
+   :hl?'Це фід для Hotline — його товари тут не розбираємо.'
+   :VRES?'У фіді не знайшлося жодного товару.'
+   :'Спершу додай фід вище — посиланням або файлом. Після розбору тут можна знайти товари за id партнера, code, вендор-кодом, штрихкодом чи назвою і переглянути їх повністю.';
+  return;
+ }
+ $id('pv-feed').textContent=(VSRC&&VSRC.name?VSRC.name+' · ':'')+fnum(VRES.ids.length)+' товарів'
+  +(VRES.rawMiss?' · '+fnum(VRES.rawMiss)+' не влізли в памʼять — їх дочитаємо з джерела при відкритті':'');
+}
+function pvOnFeed(){
+ if(VRES)VRES.src=VSRC;
+ pvReset();pvState();
+ if(VRES&&VRES.ids&&VRES.ids.length&&$id('pv-q').value.trim())pvSearch();
+}
+
+/* ---- пошук ---- */
+function pvIndex(){
+ const R=VRES;
+ if(!R._pvx)R._pvx=R.ids.map(x=>({pid:pvLc(x.pid),code:pvLc(x.code),vendor:pvLc(x.vendor),barcode:pvLc(x.barcode),title:vnorm(x.title)}));
+ return R._pvx;
+}
+function pvSplit(text){
+ const out=[];
+ (text||'').split(/[\r\n;\t]+/).forEach(line=>{
+  const s=line.trim().replace(/^"+|"+$/g,'').trim();if(!s)return;
+  const parts=s.split(/[\s,]+/).filter(Boolean);
+  /* «123 456 789» або «A1,B2» — це список кодів, а не назва */
+  if(parts.length>1&&parts.every(p=>p.length>=3&&/\d/.test(p)))parts.forEach(p=>out.push(p));
+  else out.push(s);
+ });
+ return Array.from(new Set(out));
+}
+function pvSearch(){
+ if(!VRES||!VRES.ids)return;
+ const toks=pvSplit($id('pv-q').value);
+ if(!toks.length){pvReset();$id('pv-stat').textContent='введи хоча б один код або назву';return;}
+ const X=pvIndex(),f=PV.field,LIM=500;
+ const keys=f==='all'?['pid','code','vendor','barcode']:(f==='title'?[]:[f]);
+ const res=[],seen=new Set(),miss=[];
+ toks.forEach(t=>{
+  const tl=t.toLowerCase();let hit=0;
+  const add=(i,how)=>{hit++;if(seen.has(i)||res.length>=LIM)return;seen.add(i);res.push({i:i,how:how,q:t});};
+  if(keys.length)for(let i=0;i<X.length;i++){const r=X[i];for(const k of keys)if(r[k]&&r[k]===tl){add(i,PVLBL[k]);break;}}
+  if(!hit&&(f==='all'||f==='title')){
+   const w=vnorm(t).split(' ').filter(Boolean).map(x=>/^\d+$/.test(x)?new RegExp('(^|\\D)'+x+'(\\D|$)'):x);
+   for(let i=0;i<X.length&&hit<200;i++){const tt=X[i].title;
+    if(tt&&w.every(x=>typeof x==='string'?tt.indexOf(x)>=0:x.test(tt)))add(i,'назва');}
+  }
+  if(!hit&&keys.length&&tl.length>=4){
+   for(let i=0;i<X.length&&hit<200;i++){const r=X[i];
+    for(const k of keys)if(r[k]&&r[k].indexOf(tl)>=0){add(i,PVLBL[k]+' · частково');break;}}
+  }
+  if(!hit)miss.push(t);
+ });
+ PV.res=res;PV.miss=miss;PV.cur=-1;
+ pvList();pvStat();
+ if(res.length)pvOpen(0,false);
+ else $id('pv-card').innerHTML='';
+}
+function pvStat(){
+ const s=$id('pv-stat'),n=PV.res.length;
+ if(!n&&!PV.miss.length){s.textContent='';return;}
+ s.textContent='знайдено '+fnum(n)+' '+pvPl(n,'товар','товари','товарів')
+  +(n>=500?' (показано перші 500)':'')+(PV.miss.length?' · не знайдено '+fnum(PV.miss.length):'');
+}
+function pvPrice(v){
+ const n=parseFloat((v||'').replace(/\s/g,'').replace(',','.'));
+ return isFinite(n)?n.toLocaleString('uk-UA',{maximumFractionDigits:2}):v;
+}
+function pvList(){
+ const R=VRES;let h='';
+ if(PV.miss.length)h+='<div class="pvmiss"><b>Не знайдено · '+fnum(PV.miss.length)+'</b>'
+  +PV.miss.slice(0,60).map(m=>'<code title="'+vesc(m)+'">'+vesc(m)+'</code>').join('')
+  +(PV.miss.length>60?'<span>…і ще '+fnum(PV.miss.length-60)+'</span>':'')+'</div>';
+ h+=PV.res.map((r,k)=>{const x=R.ids[r.i];
+  return '<div class="pvit'+(k===PV.cur?' on':'')+'" data-pvi="'+k+'">'
+   +(pvHttp(x.pic)?'<img loading="lazy" src="'+vesc(x.pic)+'" alt="">':'<span class="noimg">без фото</span>')
+   +'<span class="pvt"><span class="pvtt">'+vesc(x.title||'без назви')+'</span>'
+   +'<span class="pvtm">'+vesc(x.pid)+(x.code?' · '+vesc(x.code):'')+'</span>'
+   +'<span class="pvth">'+vesc(r.how)+(x.np!=null?' · '+x.np+' фото':'')+'</span></span></div>';
+ }).join('');
+ $id('pv-list').innerHTML=h;
+ document.querySelectorAll('#pv-list img').forEach(im=>im.addEventListener('error',()=>{
+  const s=document.createElement('span');s.className='noimg';s.textContent='фото не відкрилось';im.replaceWith(s);}));
+}
+
+/* ---- сирий XML товару ---- */
+async function pvRescan(R,x){
+ R._rx=R._rx||new Map();
+ if(R._rx.has(x.n))return R._rx.get(x.n);
+ const src0=R.src;
+ if(!src0)throw new Error('джерело фіда недоступне');
+ const want=new Set([x.n]);
+ PV.res.forEach(r=>{const y=R.ids[r.i];if(y.ri<0&&!R._rx.has(y.n)&&want.size<300)want.add(y.n);});
+ const src=src0.srcUrl?await vUrlSource(src0.srcUrl):src0;
+ const max=Math.max.apply(null,Array.from(want));
+ const re=/<offer[\s>]/g;let buf='',n=0,bytes=0,t=0;
+ for await(const part of fileChunks(src)){
+  buf+=part.t;bytes+=part.b;let pos=0;
+  while(true){
+   re.lastIndex=pos;const m=re.exec(buf);if(!m)break;
+   const e=buf.indexOf('</offer>',m.index);if(e<0){pos=m.index;break;}
+   n++;if(want.has(n))R._rx.set(n,buf.slice(m.index,e+8));
+   pos=e+8;
+  }
+  buf=buf.slice(pos);
+  if(Date.now()-t>300){t=Date.now();$id('pv-stat').textContent='дочитую фід · '+(bytes/1048576).toFixed(0)+' МБ';await tick();}
+  if(n>=max)break;
+ }
+ pvStat();
+ return R._rx.has(x.n)?R._rx.get(x.n):null;
+}
+async function pvOpen(k,user){
+ const R=VRES;if(!R||!PV.res[k])return;
+ PV.cur=k;
+ document.querySelectorAll('#pv-list .pvit').forEach(e=>e.classList.toggle('on',+e.dataset.pvi===k));
+ const x=R.ids[PV.res[k].i];
+ const card=$id('pv-card');
+ let xml=(x.ri>=0&&R.raw&&R.raw[x.ri])?PVDEC.decode(R.raw[x.ri]):(R._rx?R._rx.get(x.n):undefined);
+ if(xml==null){
+  card.innerHTML='<div class="pvload"><span class="vspin"></span>Цей товар не вмістився в памʼять — дочитую фід з джерела…</div>';
+  try{xml=await pvRescan(R,x);}
+  catch(e){if(PV.cur===k&&VRES===R)card.innerHTML='<div class="pvload bad">Не вдалось дочитати фід: '+vesc(e&&e.message||e)+'. Додай файл ще раз.</div>';return;}
+  if(PV.cur!==k||VRES!==R)return;
+  if(xml==null){card.innerHTML='<div class="pvload bad">Товар не знайшовся при повторному читанні — схоже, фід за посиланням змінився. Завантаж фід ще раз.</div>';return;}
+ }
+ pvCard(x,xml);
+ if(user&&window.innerWidth<1150&&card.scrollIntoView)card.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---- проблеми товару з валідації ---- */
+function pvIssues(pid){
+ const R=VRES;
+ if(!R._iss){
+  const m=new Map(),put=(p,v)=>{if(!m.has(p))m.set(p,[]);m.get(p).push(v);};
+  R.issues.forEach(iss=>iss.items.forEach(it=>{
+   const v={s:iss.sev,t:iss.title,d:it.d||''};
+   if(it.list&&it.list.length)it.list.forEach(p=>put(p,v));
+   else{const p=it.r?it.r.id:it.pid;if(p!=null&&p!=='')put(p,v);}
+  }));
+  R._iss=m;
+ }
+ return (R._iss.get(pid)||[]).slice().sort((a,b)=>(a.s==='error'?0:1)-(b.s==='error'?0:1));
+}
+
+/* опис може прийти як текст (CDATA / екранований HTML) або як вкладені XML-елементи */
+function pvInner(el){
+ if(!el.children.length)return el.textContent.trim();
+ const S=new XMLSerializer();
+ return [].map.call(el.childNodes,n=>n.nodeType===1?S.serializeToString(n)
+  :(n.nodeType===4?n.nodeValue:vesc(n.nodeValue||''))).join('').trim();
+}
+/* опис партнера — чужий HTML: рендеримо в пісочниці без скриптів */
+function pvFrame(html){
+ const f=document.createElement('iframe');
+ f.className='pvdf';
+ f.setAttribute('sandbox','allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+ f.setAttribute('referrerpolicy','no-referrer');
+ const fit=()=>{try{const d=f.contentDocument;if(d&&d.documentElement)f.style.height=(d.documentElement.scrollHeight+2)+'px';}catch(e){}};
+ f.addEventListener('load',()=>{
+  fit();
+  try{[].forEach.call(f.contentDocument.images,im=>{im.addEventListener('load',fit);im.addEventListener('error',fit);});}catch(e){}
+  setTimeout(fit,400);setTimeout(fit,1500);
+ });
+ f.srcdoc='<!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><style>'
+  +'html,body{margin:0;padding:0}body{font:14.5px/1.65 Inter,-apple-system,"Segoe UI",sans-serif;color:#2e3340;overflow:hidden;word-wrap:break-word}'
+  +'img{max-width:100%;height:auto;display:block;margin:10px 0;border-radius:8px}'
+  +'h1,h2,h3,h4,h5,h6{font-size:15.5px;line-height:1.35;margin:16px 0 4px}h1:first-child,h2:first-child,h3:first-child,h4:first-child,h5:first-child{margin-top:0}'
+  +'p{margin:6px 0}ul,ol{padding-left:22px;margin:6px 0}li{margin:2px 0}table{border-collapse:collapse}td,th{border:1px solid #e3e5ea;padding:4px 8px}a{color:#6c4ee6}'
+  +'</style></head><body>'+html+'</body></html>';
+ return f;
+}
+function pvAvail(v){
+ if(/^(true|1|yes|так|in[ _]?stock|available)$/i.test(v))return 'в наявності';
+ if(/^(false|0|no|ні|out[ _]?of[ _]?stock)$/i.test(v))return 'немає в наявності';
+ return v;
+}
+const pvB=(cls,txt)=>'<span class="pvb '+cls+'">'+vesc(txt)+'</span>';
+const pvIdc=(l,v)=>v?'<span class="pvid" data-copy="'+vesc(v)+'" title="клікни, щоб скопіювати"><i>'+l+'</i><code>'+vesc(v)+'</code></span>'
+ :'<span class="pvid miss"><i>'+l+'</i><code>немає</code></span>';
+const pvKv=(k,v)=>'<div class="kv"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';
+const pvPlain=h=>(h||'').replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+
+/* ---- картка товару ---- */
+function pvCard(x,xml){
+ const card=$id('pv-card');
+ const doc=new DOMParser().parseFromString('<vroot>'+xml+'</vroot>','text/xml');
+ const o=doc.getElementsByTagName('parsererror').length?null:doc.getElementsByTagName('offer')[0];
+ if(!o){
+  card.innerHTML='<div class="pvload bad">XML цього товару не парситься — нижче сирий фрагмент.</div><pre class="pvpre">'+vesc(xml.slice(0,30000))+'</pre>';
+  PV.urls=[];return;
+ }
+ const T=l=>ftext(o,l);
+ const title=T(VF.title),brand=T(VF.brand),vend=T(VF.vendor),bar=T(VF.barcode),code=T(['code']),catRaw=T(VF.cat);
+ const price=T(['price']),old=T(['oldprice','old_price','price_old']),cur=T(['currencyId','currency']);
+ const avA=o.getAttribute('available'),av=(avA!=null?avA:T(['available','availability','in_stock']))||'';
+ const stock=T(['stock_quantity','quantity_in_stock','quantity','stock']);
+ const url=T(['url','link']);
+ const urls=[];
+ [].forEach.call(o.getElementsByTagName('picture'),p=>{const u=p.textContent.trim();if(u)urls.push(u);});
+ if(!urls.length)['image_link','image'].forEach(t=>[].forEach.call(o.getElementsByTagName(t),p=>{const u=p.textContent.trim();if(u)urls.push(u);}));
+ PV.urls=urls;PV.gi=0;
+ /* шлях категорії з довідника шапки фіда */
+ let path=[];
+ if(catRaw){
+  const cm=VRES.catMap;
+  if(/^\d+$/.test(catRaw)&&cm&&cm.get(catRaw)){let id=catRaw,g=0;while(id&&cm.has(id)&&g++<12){const r=cm.get(id);path.unshift(r.name);id=r.parent;}}
+  else path=[catRaw];
+ }
+ const params=[].map.call(o.getElementsByTagName('param'),p=>({n:(p.getAttribute('name')||'').trim(),u:(p.getAttribute('unit')||'').trim(),v:p.textContent.trim()}));
+ const descs=[];
+ ['description','description_ua','description_ru','desc'].forEach(t=>{const el=o.getElementsByTagName(t)[0];if(el)descs.push([t,pvInner(el)]);});
+ const SKIP={picture:1,param:1,description:1,description_ua:1,description_ru:1,desc:1};
+ const other=[];
+ [].forEach.call(o.attributes,a=>other.push(['@'+a.name,a.value,'']));
+ [].forEach.call(o.children,c=>{if(SKIP[c.tagName])return;
+  other.push([c.tagName,c.textContent.trim(),[].map.call(c.attributes,a=>a.name+'="'+a.value+'"').join(' ')]);});
+
+ const tl=title.length,nP=urls.length,d0=descs.length?pvPlain(descs[0][1]).length:0;
+ let h='<div class="pvhead">';
+ h+='<div class="pvcrumb">'+(path.length?path.map((p,k)=>k===path.length-1?'<b>'+vesc(p)+'</b>':vesc(p)).join(' › '):'категорію не вказано')
+  +(catRaw&&path[path.length-1]!==catRaw?' <code>'+vesc(catRaw)+'</code>':'')+'</div>';
+ h+='<h2 class="pvtitle">'+(title?vesc(title):'<span class="pvdash">без назви</span>')+'</h2>';
+ h+='<div class="pvmeta">'
+  +pvB(!tl||tl>V.TITLE_MAX?'bad':(tl<V.TITLE_MIN||tl>69?'warn':'ok'),'назва · '+tl+' симв.')
+  +pvB(!nP?'bad':(nP<3||nP>V.PHOTO_MAX?'warn':'ok'),'фото · '+nP)
+  +pvB(!descs.length||d0<=V.DESC_EMPTY?'bad':(d0<V.DESC_MIN||d0>V.DESC_MAX?'warn':'ok'),'опис · '+fnum(d0)+' симв.')
+  +pvB(params.length?'ok':'bad','характеристик · '+params.length)
+  +(brand?pvB('pur',brand):pvB('bad','без бренду'))
+  +'</div>';
+ h+='<div class="pvids">'+pvIdc('ID',x.pid)+pvIdc('code',code)+pvIdc('вендор-код',vend)+pvIdc('штрихкод',bar)+'</div></div>';
+
+ /* галерея */
+ const gal=nP?('<div class="pvmain"><img id="pv-img" alt=""><span class="pvcnt" id="pv-gcnt"></span><span class="pvdim" id="pv-gdim"></span>'
+   +(nP>1?'<span class="pvnav prev" data-gnav="-1">‹</span><span class="pvnav next" data-gnav="1">›</span>':'')
+   +'<a class="pvopen" id="pv-gopen" target="_blank" rel="noopener">оригінал ↗</a></div>'
+   +(nP>1?'<div class="pvthumbs" id="pv-thumbs">'+urls.map((u,k)=>'<img data-gi="'+k+'" alt=""'+(pvHttp(u)?' src="'+vesc(u)+'"':' class="dead" title="некоректне посилання"')+'>').join('')+'</div>':''))
+  :'<div class="pvmain pvnoph">📷<span>у товару немає фото</span></div>';
+
+ /* бокова колонка */
+ let sd='';
+ const catLast=path.length?path[path.length-1]:catRaw;
+ sd+='<div class="pvfacts" style="margin-top:0">'
+  +pvKv('бренд',brand?vesc(brand):'<span class="pvdash">—</span>')
+  +pvKv('категорія',catRaw?vesc(catLast)+(catLast!==catRaw?' <code>'+vesc(catRaw)+'</code>':''):'<span class="pvdash">—</span>')
+  +(o.getAttribute('group_id')?pvKv('group_id','<code>'+vesc(o.getAttribute('group_id'))+'</code>'):'')
+  +(pvHttp(url)?pvKv('на сайті','<a href="'+vesc(url)+'" target="_blank" rel="noopener">відкрити ↗</a>'):'')
+  +'</div>';
+ const iss=pvIssues(x.pid);
+ sd+='<div class="pviss"><div class="pvih">Перевірки валідатора'+(iss.length?'<span class="n">'+iss.length+'</span>':'')+'</div>'
+  +(iss.length?iss.map(i=>'<div class="pvi '+i.s+'"><b>'+vesc(i.t)+'</b>'+(i.d?'<span class="dt">'+vesc(i.d)+'</span>':'')+'</div>').join('')
+   :'<div class="pvi none">✓ Критичних проблем і попереджень не знайдено</div>')+'</div>';
+ h+='<div class="pvtop"><div class="pvgal">'+gal+'</div><div class="pvside">'+sd+'</div></div>';
+
+ /* характеристики */
+ h+='<div class="pvsec"><div class="pvsh"><span class="t">Характеристики</span><span class="n">'+params.length+'</span><span class="sp"></span>'
+  +(params.length>8?'<input type="text" id="pv-pf" placeholder="фільтр характеристик…" autocomplete="off">':'')+'</div>'
+  +(params.length?'<table class="pvtbl" id="pv-ptbl">'+params.map(p=>'<tr'+(!p.n?' class="bad"':'')+'><td>'+(p.n?vesc(p.n):'без name')+'</td><td>'
+   +(p.v?vesc(p.v):'<span class="pvdash">порожньо</span>')+(p.u?'<span class="u">'+vesc(p.u)+'</span>':'')+'</td></tr>').join('')+'</table>'
+   :'<div class="pvnone">У товарі немає жодного param</div>')+'</div>';
+
+ /* опис */
+ descs.forEach((d,k)=>{
+  const pl=pvPlain(d[1]).length,tg=vDescTags(d[1]);
+  h+='<div class="pvsec"><div class="pvsh"><span class="t">Опис</span><span class="n">'+vesc(d[0])+'</span>'
+   +pvB(pl<=V.DESC_EMPTY?'bad':(pl<V.DESC_MIN||pl>V.DESC_MAX?'warn':'ok'),fnum(pl)+' симв.')
+   +(tg.bad.length?pvB('warn','теги поза переліком: '+tg.bad.slice(0,6).join(', ')):'')
+   +(tg.unclosed.length?pvB('warn','незакритих тегів: '+tg.unclosed.length):'')
+   +'<span class="sp"></span><span class="pvseg"><span class="on" data-dmode="'+k+':v">Вигляд</span><span data-dmode="'+k+':h">HTML-код</span></span></div>'
+   +'<div class="pvdesc" id="pv-dv'+k+'"></div><pre class="pvpre" id="pv-dh'+k+'" style="display:none">'+vesc(d[1])+'</pre></div>';
+ });
+ if(!descs.length)h+='<div class="pvsec"><div class="pvsh"><span class="t">Опис</span></div><div class="pvnone">Тегу опису в товарі немає</div></div>';
+
+ /* усе інше */
+ h+='<div class="pvsec"><div class="pvsh"><span class="t">Усі поля фіда</span><span class="n">'+other.length+'</span></div><table class="pvtbl">'
+  +other.map(r=>'<tr><td><code>'+vesc(r[0])+'</code>'+(r[2]?'<span class="u">'+vesc(r[2])+'</span>':'')+'</td><td>'
+   +(r[1]?vesc(r[1].length>600?r[1].slice(0,600)+'…':r[1]):'<span class="pvdash">порожньо</span>')+'</td></tr>').join('')+'</table></div>';
+ h+='<details class="pvsec"><summary>XML товару</summary><pre class="pvpre">'+vesc(xml)+'</pre></details>';
+
+ card.innerHTML=h;
+ descs.forEach((d,k)=>$id('pv-dv'+k).appendChild(pvFrame(d[1])));
+ document.querySelectorAll('#pv-thumbs img').forEach(t=>{
+  t.addEventListener('load',()=>{const w=t.naturalWidth,hh=t.naturalHeight;t.title=w+'×'+hh+' px';if(Math.max(w,hh)<V.PHOTO_MIN_PX)t.classList.add('small');});
+  t.addEventListener('error',()=>t.classList.add('dead'));
+ });
+ const pf=$id('pv-pf');
+ if(pf)pf.addEventListener('input',()=>{const q=vnorm(pf.value);
+  [].forEach.call($id('pv-ptbl').rows,r=>{r.style.display=!q||vnorm(r.textContent).indexOf(q)>=0?'':'none';});});
+ if(nP)pvGo(0);
+}
+function pvGo(k){
+ const n=PV.urls.length,img=$id('pv-img');if(!n||!img)return;
+ PV.gi=((k%n)+n)%n;
+ const u=PV.urls[PV.gi],dim=$id('pv-gdim'),a=$id('pv-gopen');
+ dim.textContent='…';dim.className='pvdim';
+ img.onload=()=>{const w=img.naturalWidth,h=img.naturalHeight;dim.textContent=w+'×'+h+' px';dim.className='pvdim '+(Math.max(w,h)<V.PHOTO_MIN_PX?'small':'ok');};
+ img.onerror=()=>{dim.textContent='не завантажилось';dim.className='pvdim small';};
+ if(pvHttp(u)){img.src=u;a.href=u;a.style.display='';}
+ else{img.removeAttribute('src');dim.textContent='некоректне посилання';dim.className='pvdim small';a.style.display='none';}
+ $id('pv-gcnt').textContent=(PV.gi+1)+' / '+n;
+ const ts=document.querySelectorAll('#pv-thumbs img');
+ ts.forEach(t=>t.classList.toggle('on',+t.dataset.gi===PV.gi));
+ const on=ts[PV.gi];if(on&&on.parentElement){const p=on.parentElement;
+  if(on.offsetLeft<p.scrollLeft||on.offsetLeft+on.offsetWidth>p.scrollLeft+p.clientWidth)p.scrollLeft=on.offsetLeft-p.clientWidth/2+on.offsetWidth/2;}
+}
+function pvRandom(){
+ if(!VRES||!VRES.ids.length)return;
+ PV.res=[{i:Math.floor(Math.random()*VRES.ids.length),how:'випадковий',q:''}];PV.miss=[];
+ pvList();pvStat();pvOpen(0,true);
+}
+function pvCsv(){
+ if(!VRES||!PV.res.length)return;
+ const rows=[['query','matched_by','id','code','title','vendor_code','barcode','photos']];
+ PV.res.forEach(r=>{const x=VRES.ids[r.i];rows.push([r.q,r.how,x.pid,x.code,x.title,x.vendor,x.barcode,x.np!=null?x.np:'']);});
+ PV.miss.forEach(m=>rows.push([m,'не знайдено','','','','','','']));
+ vDownload(vCsv(rows),'found-products.csv');
+}
+function pvSyncF(){document.querySelectorAll('#pv-fields [data-pvf]').forEach(c=>c.classList.toggle('on',c.dataset.pvf===PV.field));}
+/* з будь-якого рядка звіту валідатора — одразу в картку товару */
+function pvJump(v){
+ if(!VRES||!v)return;
+ vSetMode('view');
+ $id('pv-q').value=v;PV.field='all';pvSyncF();
+ pvSearch();
+ const b=$id('pv-box');if(b&&b.scrollIntoView)b.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+document.addEventListener('click',e=>{
+ const vm=e.target.closest('[data-vmode]');if(vm){vSetMode(vm.dataset.vmode);return;}
+ const vp=e.target.closest('[data-vpid]');if(vp){pvJump(vp.dataset.vpid);return;}
+ const pf=e.target.closest('[data-pvf]');if(pf){PV.field=pf.dataset.pvf;pvSyncF();if($id('pv-q').value.trim())pvSearch();return;}
+ const it=e.target.closest('[data-pvi]');if(it){pvOpen(+it.dataset.pvi,true);return;}
+ const gn=e.target.closest('[data-gnav]');if(gn){pvGo(PV.gi+(+gn.dataset.gnav));return;}
+ const gi=e.target.closest('#pv-thumbs [data-gi]');if(gi){pvGo(+gi.dataset.gi);return;}
+ const cp=e.target.closest('[data-copy]');
+ if(cp){const v=cp.dataset.copy;
+  if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>{cp.classList.add('done');setTimeout(()=>cp.classList.remove('done'),900);}).catch(()=>{});
+  return;}
+ const dm=e.target.closest('[data-dmode]');
+ if(dm){const p=dm.dataset.dmode.split(':'),k=p[0],m=p[1];
+  $id('pv-dv'+k).style.display=m==='v'?'':'none';$id('pv-dh'+k).style.display=m==='h'?'':'none';
+  [].forEach.call(dm.parentElement.children,s=>s.classList.toggle('on',s===dm));return;}
+ if(e.target.closest('#pv-go')){pvSearch();return;}
+ if(e.target.closest('#pv-rand')){pvRandom();return;}
+ if(e.target.closest('#pv-csv')){pvCsv();return;}
+});
+$id('pv-q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();pvSearch();}});
+$id('pv-q').addEventListener('paste',()=>setTimeout(()=>{pvCount();if(VRES&&VRES.ids&&VRES.ids.length)pvSearch();},0));
+$id('pv-q').addEventListener('input',pvCount);
+function pvCount(){
+ const n=pvSplit($id('pv-q').value).length,c=$id('pv-qn');
+ c.textContent=n>1?fnum(n)+' '+pvPl(n,'значення','значення','значень')+' для пошуку':'';
+}
+document.addEventListener('keydown',e=>{
+ if(VMODE!=='view'||!$id('view-val').classList.contains('on')||PV.urls.length<2)return;
+ const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||document.querySelector('.ovl.on'))return;
+ if(e.key==='ArrowRight'){pvGo(PV.gi+1);e.preventDefault();}
+ else if(e.key==='ArrowLeft'){pvGo(PV.gi-1);e.preventDefault();}
+});
 
 </script>
 </body></html>
