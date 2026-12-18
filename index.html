@@ -1645,8 +1645,7 @@ const V = {
  MAX_ITEMS: 20000,       // скільки прикладів тримаємо в памʼяті на одну перевірку (для CSV)
  MAX_SHOWN: 120,         // скільки показуємо на екрані
  MAX_PICS: 40000,        // ліміт на список фото для глибокої перевірки
- CHUNK_OFFERS: 500,      // після скількох товарів віддаємо керування браузеру
- RAW_BUDGET: 160*1048576 // скільки байтів сирого XML товарів тримаємо для перегляду
+ CHUNK_OFFERS: 500       // після скількох товарів віддаємо керування браузеру
 };
 
 /* синоніми полів: наша структура + YML/Prom/Google діалекти */
@@ -1781,7 +1780,7 @@ function newCtx(){
    seen:{id:new Map(),code:new Map(),vendor:new Map(),barcode:new Map(),title:new Map()},
    dupRow:{id:new Map(),code:new Map(),vendor:new Map(),barcode:new Map(),title:new Map()},
    cats:new Map(), catDict:new Map(), ids:[], pics:[], parser:new DOMParser(),
-   raw:[], rawLeft:V.RAW_BUDGET, rawMiss:0,
+   store:[], sCur:[], sBytes:0, rawMiss:0,
    badE:{photo:0,title:0,desc:0,req:0},
    badW:{photo:0,title:0,desc:0,req:0},
    badA:{photo:0,title:0,desc:0,req:0}};
@@ -1889,7 +1888,7 @@ function processOffer(xml,ctx,ri){
  if(!vend){I.noVendor.add(ref,'');hitE('req');}
  if(!bar){I.noBarcode.add(ref,'');hitE('req');}
  if(vend&&(vend===idVal||vend===code)){I.vendorSame.add(ref,vend+(vend===idVal?' = id':'')+(vend===code?' = code':''));hitW('req');}
- const rec={pid:pid,code:code,title:title,vendor:vend,barcode:bar,n:ctx.total,ri:ri==null?-1:ri,
+ const rec={pid:pid,code:code,title:title,vendor:vend,barcode:bar,n:ctx.total,loc:ri||null,
    pic:'',np:0,price:ftext(o,['price'])};
  if(ctx.ids.length<V.MAX_ITEMS*10)ctx.ids.push(rec);
 
@@ -1957,6 +1956,7 @@ function processOffer(xml,ctx,ri){
 
 /* ================= фінал ================= */
 function finalize(ctx){
+ pvFlush(ctx);
  const I=ctx.I;
  const cats=Array.from(ctx.cats.entries()).map(c=>({name:c[0],count:c[1]}))
    .sort((a,b)=>b.count-a.count);
@@ -1967,7 +1967,7 @@ function finalize(ctx){
  const scores={photo:st('photo'),title:st('title'),desc:st('desc'),req:st('req')};
  return {total:ctx.total,issues:ctx.issues.filter(i=>i.count>0),cats:cats,ids:ctx.ids,pics:ctx.pics,
    picCount:pn,picsTrunc:ctx.picsTrunc||0,catDict:ctx.catDict.size,scores:scores,
-   raw:ctx.raw,rawMiss:ctx.rawMiss,catMap:ctx.catDict};
+   store:ctx.store,rawMiss:ctx.rawMiss,catMap:ctx.catDict};
 }
 
 /* ================= потокове читання ================= */
@@ -2019,11 +2019,7 @@ async function validateFile(file){
        const e=buf.indexOf('</offer>',s);
        if(e<0){pos=s;break;}
        const oxml=buf.slice(s,e+8);
-       let ri=-1;
-       if(ctx.rawLeft>0){const u8=XTE.encode(oxml);
-         if(u8.length<=ctx.rawLeft){ri=ctx.raw.length;ctx.raw.push(u8);ctx.rawLeft-=u8.length;}else ctx.rawLeft=0;}
-       if(ri<0)ctx.rawMiss++;
-       processOffer(oxml,ctx,ri);
+       processOffer(oxml,ctx,pvPut(ctx,oxml));
        pos=e+8;
        if(ctx.total%V.CHUNK_OFFERS===0){
          vProgress(bytes/totalBytes,ctx.total,Date.now()-t0);
@@ -3339,7 +3335,7 @@ function vNormUrl(v){
  try{const x=new URL(u);if(!x.hostname||x.hostname.indexOf('.')<0)return '';return x.toString();}
  catch(e){return '';}
 }
-let VTIMEOUT=25000;      // скільки чекаємо на відповідь сервера
+let VTIMEOUT=60000;      // скільки чекаємо на відповідь сервера
 let VSTALL=60000;        // скільки терпимо тишу посеред передачі
 let VDL=false;
 function vDeadline(ms){
@@ -3488,9 +3484,24 @@ document.getElementById('v-url').addEventListener('keydown',e=>{if(e.key==='Ente
 
 /* ==================================================================
    ПЕРЕГЛЯД ТОВАРІВ ФІДА
-   Під час валідації сирий XML кожного товару зберігається як UTF-8
-   (до V.RAW_BUDGET). Що не влізло — дочитуємо з того ж джерела при відкритті.
+   Під час валідації сирий XML кожного товару складається в локальне сховище
+   браузера (Blob частинами по 16 МБ; великі обсяги браузер сам тримає на диску).
+   Для товару памʼятаємо лише адресу: частина · зсув · довжина. Тому відкриття
+   товару — це читання кількох КБ локально, без мережі й без повторного читання фіда.
    ================================================================== */
+let PV_PART=16*1048576;
+function pvFlush(ctx){
+ if(ctx.sCur&&ctx.sCur.length){ctx.store.push(new Blob(ctx.sCur,{type:'application/xml'}));ctx.sCur=[];ctx.sBytes=0;}
+}
+function pvPut(ctx,xml){
+ try{
+  const u8=XTE.encode(xml);
+  const r={p:ctx.store.length,o:ctx.sBytes,l:u8.length};
+  ctx.sCur.push(u8);ctx.sBytes+=u8.length;
+  if(ctx.sBytes>=PV_PART)pvFlush(ctx);
+  return r;
+ }catch(e){ctx.rawMiss++;return null;}
+}
 let VSRC=null, VMODE='val';
 const PV={field:'all',res:[],miss:[],cur:-1,urls:[],gi:0};
 const PVLBL={pid:'ID',code:'code',vendor:'вендор-код',barcode:'штрихкод'};
@@ -3524,7 +3535,7 @@ function pvState(){
   return;
  }
  $id('pv-feed').textContent=(VSRC&&VSRC.name?VSRC.name+' · ':'')+fnum(VRES.ids.length)+' товарів'
-  +(VRES.rawMiss?' · '+fnum(VRES.rawMiss)+' не влізли в памʼять — їх дочитаємо з джерела при відкритті':'');
+  +(VRES.rawMiss?' · '+fnum(VRES.rawMiss)+' не вдалось зберегти локально — їх дочитаємо з джерела при відкритті':'');
 }
 function pvOnFeed(){
  if(VRES)VRES.src=VSRC;
@@ -3610,7 +3621,7 @@ async function pvRescan(R,x){
  const src0=R.src;
  if(!src0)throw new Error('джерело фіда недоступне');
  const want=new Set([x.n]);
- PV.res.forEach(r=>{const y=R.ids[r.i];if(y.ri<0&&!R._rx.has(y.n)&&want.size<300)want.add(y.n);});
+ PV.res.forEach(r=>{const y=R.ids[r.i];if(!y.loc&&!R._rx.has(y.n)&&want.size<300)want.add(y.n);});
  const src=src0.srcUrl?await vUrlSource(src0.srcUrl):src0;
  const max=Math.max.apply(null,Array.from(want));
  const re=/<offer[\s>]/g;let buf='',n=0,bytes=0,t=0;
@@ -3635,9 +3646,13 @@ async function pvOpen(k,user){
  document.querySelectorAll('#pv-list .pvit').forEach(e=>e.classList.toggle('on',+e.dataset.pvi===k));
  const x=R.ids[PV.res[k].i];
  const card=$id('pv-card');
- let xml=(x.ri>=0&&R.raw&&R.raw[x.ri])?PVDEC.decode(R.raw[x.ri]):(R._rx?R._rx.get(x.n):undefined);
+ let xml=R._rx?R._rx.get(x.n):undefined;
+ if(xml==null&&x.loc&&R.store&&R.store[x.loc.p]){
+  try{xml=await R.store[x.loc.p].slice(x.loc.o,x.loc.o+x.loc.l).text();}catch(e){xml=undefined;}
+  if(PV.cur!==k||VRES!==R)return;
+ }
  if(xml==null){
-  card.innerHTML='<div class="pvload"><span class="vspin"></span>Цей товар не вмістився в памʼять — дочитую фід з джерела…</div>';
+  card.innerHTML='<div class="pvload"><span class="vspin"></span>Цього товару немає в локальній копії — дочитую фід з джерела…</div>';
   try{xml=await pvRescan(R,x);}
   catch(e){if(PV.cur===k&&VRES===R)card.innerHTML='<div class="pvload bad">Не вдалось дочитати фід: '+vesc(e&&e.message||e)+'. Додай файл ще раз.</div>';return;}
   if(PV.cur!==k||VRES!==R)return;
